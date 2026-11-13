@@ -18,3 +18,4 @@ labs/**/.runs/
 
 # Internal course notes stay local
 CLAUDE.md
+.playwright-mcp/
