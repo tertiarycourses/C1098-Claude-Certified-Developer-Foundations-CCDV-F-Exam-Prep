@@ -1,0 +1,6 @@
+{
+  "model": "claude-haiku-5-5",
+  "permissions": {
+    "allow": ["Read(./data/raw_export.csv)", "Bash(git status)"]
+  }
+}

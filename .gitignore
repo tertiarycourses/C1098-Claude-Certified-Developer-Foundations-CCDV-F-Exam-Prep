@@ -1,0 +1,20 @@
+# Superseded material (Google ACE edition of C1098) stays local
+Archive/
+courseware/archive/
+# Build by-products
+build/docs/img/
+build/slide_map.json
+__pycache__/
+*.pyc
+.venv/
+# Lab run outputs
+labs/**/memories/
+labs/**/out/
+labs/**/.runs/
+# OS / Office
+.DS_Store
+~$*
+.env
+
+# Internal course notes stay local
+CLAUDE.md

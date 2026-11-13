@@ -1,0 +1,11 @@
+{
+  "model": "claude-haiku-5-5",
+  "max_tokens": 1000,
+  "effort": "low",
+  "prompt": {
+    "name": "triage",
+    "version": "1.1.0",
+    "path": "prompts/triage-1.1.0.md",
+    "sha256": "01c339d108b4af51894313eab18cd95a8b7689480204f3a62f05b5fad55b0a6c"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "model": "claude-sonnet-5-5",
+  "permissions": {
+    "allow": ["Read", "Bash(uv run pytest *)"],
+    "deny": ["Read(./data/raw_export.csv)", "Bash(curl *)"]
+  }
+}

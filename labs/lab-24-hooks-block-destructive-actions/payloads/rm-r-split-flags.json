@@ -1,0 +1,13 @@
+{
+  "session_id": "lab24-recorded",
+  "transcript_path": "/tmp/lab24/transcript.jsonl",
+  "cwd": "/work/kestrel-support",
+  "permission_mode": "default",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "rm -r -f build/",
+    "description": "recorded for Lab 24"
+  },
+  "tool_use_id": "toolu_lab24_rm-r-split-flags"
+}

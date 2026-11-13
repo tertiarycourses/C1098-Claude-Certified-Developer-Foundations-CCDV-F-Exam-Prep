@@ -1,0 +1,86 @@
+"""Domain 3 · Claude Code (3.1%). Content for the deck, Lesson Plan and Learner Guide. Schema: see d1.py."""
+DOMAIN, NAME, WEIGHT = 3, "Claude Code", 3.1
+SUB = "What each Claude Code component is for, which file wins, and how to run it headless from a script or CI."
+LO = "Configure Claude Code with CLAUDE.md, rules, skills, subagents and settings.json, and run it headless with JSON output and resumable sessions."
+FOCUS = "Your job here: make learners say when each file loads and which one wins. One domain at 3.1%, but the same files reappear in Domains 2 and 7."
+
+SKILLS = {
+"3.1": dict(name="Claude Code Operation", weight=3.1,
+  guide="Claude Code core components (Rules, Skills, Commands, Agents, Agent Memory), features (session management, built-in and custom slash commands, headless mode, streaming mode, auto-mode), the CLAUDE.md hierarchy, repository initialization, and settings.json configuration.",
+  slides=[
+    dict(kind="tiles", title="Six components, each loaded at a different moment",
+         sub="Learn what each is for and when it enters the context. Most wrong answers put a rule in the wrong place.",
+         cols=3, items=[("CLAUDE.md", "Conventions and 'always' rules. Loads every session, at launch. Subfolder files load when Claude works there."),
+                        ("Rules", ".claude/rules/*.md. Instructions for part of the codebase; a paths: list loads them only for matching files."),
+                        ("Skills", ".claude/skills/<name>/SKILL.md. Only name and description load up front; the body loads when used."),
+                        ("Commands", "Old .claude/commands/*.md files, now merged into skills. Both run as /name; a skill wins a name clash."),
+                        ("Agents", ".claude/agents/*.md subagents: own prompt, tools and model, in their own context window."),
+                        ("Agent memory", "Auto memory (MEMORY.md) holds what Claude learns as it works. The first 200 lines or 25 KB load each session.")],
+         notes="Exam guide, Claude Code Operation (3.1%): core components (Rules, Skills, Commands, Agents, Agent Memory), features (session management, built-in and custom slash commands, headless mode, streaming mode, auto-mode), the CLAUDE.md hierarchy, repository initialization, and settings.json configuration.\n\nThe question to ask of every component: when does it load, and is it guidance or enforcement? CLAUDE.md and rules are context: Claude reads them, nothing guarantees them. Skills use progressive disclosure: about a hundred tokens of description at startup, the rest only when the skill runs. A skill with disable-model-invocation: true runs only when a person types /name. Subagents are the Domain 1 pattern inside Claude Code: noisy side work in its own window, with restricted tools. Auto memory is what Claude writes for itself; CLAUDE.md is what you write.\n\nAsk the room: a release checklist should run only when someone types /release, never on Claude's own initiative. Which component and which setting? (A skill with disable-model-invocation: true.)"),
+    dict(kind="matrix", title="CLAUDE.md files add up. settings.json has a winner.",
+         sub="Instructions are concatenated; settings pick the highest level for one value and merge permission lists.",
+         headers=["Level, highest first", "CLAUDE.md: all of them load", "settings.json: what it does"], widths=[2.75, 4.6, 4.9],
+         rows=[["Managed (organisation)", "Policy CLAUDE.md. Developers can't exclude it.", "managed-settings.json. Beats everything below."],
+               ["Command line", "None. Use --append-system-prompt.", "--settings, --model, --allowedTools for this session."],
+               ["Project local (you)", "CLAUDE.local.md, kept out of git", ".claude/settings.local.json beats the shared file"],
+               ["Project shared (team)", "./CLAUDE.md or ./.claude/CLAUDE.md, plus rules", ".claude/settings.json, committed"],
+               ["User (every project)", "~/.claude/CLAUDE.md", "~/.claude/settings.json, lowest"],
+               ["Permissions", "Not a control: it only asks", "Merged from all levels. Deny, then ask, then allow."]],
+         notes="This is Lab 11. The two systems combine in opposite ways. Every CLAUDE.md file is loaded and concatenated, root down to the working directory, and nothing overrides anything: if two contradict, Claude may follow either, so fix the contradiction. settings.json is enforced by the client: for a single value such as model, the highest level wins (managed, command line, project local, project shared, user). Permission lists such as allow and deny merge across levels, and rules are checked deny first, then ask, then allow. A personal allow can't carve an exception out of a team deny.\n\nKeep each CLAUDE.md under about 200 lines; move topic-specific instructions into .claude/rules/, scoped with paths. /init writes a starter CLAUDE.md from the codebase, including build and test commands: that's repository initialization.\n\nTrap: treating CLAUDE.md as a security control. To block an action whatever Claude decides, use a deny rule or a PreToolUse hook (Domain 7). Deny rules and deny hooks hold in every permission mode, bypassPermissions included."),
+    dict(kind="code", title="Headless: one flag to run, one to parse, one to resume",
+         sub="claude -p runs a prompt and exits. The output format decides what your script can read.",
+         code_head="From a script or CI job",
+         code='claude -p "Review this diff" \\\n  --output-format json \\\n  --allowedTools "Read" --max-turns 5\n# {"result", "session_id",\n#  "total_cost_usd", "num_turns", ...}\n\nclaude -p "..." --output-format stream-json \\\n  --verbose      # one JSON event per line\n\nclaude -p "Follow up" --resume <session_id>\nclaude --continue   # latest session, this folder',
+         cards=[("Sessions", "--continue, --resume <id>, /resume. /clear empties the context; /compact summarises and carries on."),
+                ("Auto mode", "--permission-mode auto: background safety checks replace prompts. Deny rules still hold."),
+                ("In CI, add --bare", "Skips hooks, skills, CLAUDE.md and MCP discovery, and needs ANTHROPIC_API_KEY.")],
+         notes="This is Lab 12. Headless mode is claude -p (print). Output formats: text (default), json (one result object with result, session_id, total_cost_usd, num_turns, is_error, permission_denials), and stream-json, which needs --verbose in print mode and emits one JSON event per line: a system init event listing tools, skills and agents, then assistant and user events, then a result event. Streaming input is --input-format stream-json. --resume <session_id> continues a session with its history; --fork-session gives the continuation a new id.\n\nPermission modes: default (manual), acceptEdits, plan, auto (background safety checks), dontAsk (anything that would prompt is denied), bypassPermissions (isolated containers only). Deny rules hold in all of them.\n\nWarning worth saying aloud: claude -p skips the workspace trust dialog. A plain -p session in an untrusted repo can run that repo's project hooks and connect its .mcp.json servers. In CI on untrusted code, use --bare and pass the context you need explicitly. In Lab 11 you'll see Claude Code ignore an untrusted project's allow entries in -p mode while still applying its deny entries.\n\nCheck yourself: you want Claude Code to review pull requests in CI and return JSON. Starting point? claude --bare -p \"Review this diff\" --output-format json --allowedTools Read, with ANTHROPIC_API_KEY set and the review rules passed in, because bare mode doesn't read CLAUDE.md."),
+  ],
+  lg=dict(
+    summary="Claude Code is built from a handful of components, and each one enters the context at a different moment. CLAUDE.md files hold conventions and 'always' rules and load at launch; a CLAUDE.md in a subfolder loads when Claude works there. Rules in .claude/rules/ hold instructions for part of the codebase and can be scoped to paths. Skills load only their name and description up front and the rest when they run; old custom commands have merged into skills, and both run as /name. Subagents in .claude/agents/ run in their own context window with their own tools and model. Auto memory is what Claude writes down for itself as it works.\n\nInstructions and settings combine in opposite ways. Every CLAUDE.md file loads and they add up; none overrides another, so contradictions must be fixed by hand. settings.json is enforced: for a single value, the highest level wins (managed, command line, project local, project shared, user), while permission lists merge and are checked deny first. A deny anywhere beats an allow anywhere, in every permission mode. /init writes a starter CLAUDE.md for a repository.\n\nHeadless mode is claude -p. Use --output-format json when a script needs the result, the cost and the session id, and stream-json (with --verbose) when it needs events as they happen. --resume <session_id> continues a session; --continue picks up the latest one in the folder. In CI on code you don't fully trust, add --bare so project hooks, skills, CLAUDE.md and MCP servers aren't picked up automatically.",
+    points=["CLAUDE.md, rules, skills, commands (now skills), agents and auto memory each load at a different moment.",
+            "CLAUDE.md files are concatenated, never overridden. They guide; they don't enforce.",
+            "settings.json: managed > command line > project local > project shared > user, for a single value.",
+            "Permission rules merge across levels and are checked deny, then ask, then allow. Deny holds in every mode.",
+            "claude -p with --output-format json or stream-json; --resume <session_id> to continue; --bare in CI.",
+            "/init writes a starter CLAUDE.md; disable-model-invocation: true makes a skill run only when typed."],
+    traps=[("Put 'never read the customer export' in CLAUDE.md so Claude won't open it.", "CLAUDE.md is guidance. Add Read(./path) to the deny list in .claude/settings.json, or a PreToolUse hook."),
+           ("A personal allow in settings.local.json overrides the team's deny, because local outranks shared.", "Precedence picks single values. Permission lists merge, and deny is checked first. The read is denied.")],
+    check=[("A script must log the answer and cost of each Claude Code run and continue the conversation later. Which flags?", "claude -p with --output-format json; read result, total_cost_usd and session_id; continue with --resume <session_id>."),
+           ("The root CLAUDE.md and a subfolder CLAUDE.md give different test commands. Which one wins?", "Neither. Both load and add up; Claude may follow either. Fix the contradiction.")])),
+}
+
+RECAP = [
+    ("A rule Claude must never break, such as reading a PII export", "A deny rule in .claude/settings.json, or a PreToolUse hook", "A firm sentence in CLAUDE.md"),
+    ("Team deny and personal allow match the same action", "Denied: deny is checked first, from any level", "Allowed, because settings.local.json outranks settings.json"),
+    ("A checklist that runs only when someone types /name", "A skill with disable-model-invocation: true", "A long section in CLAUDE.md"),
+    ("A CI job needs the answer, cost and a way to follow up", "claude -p --output-format json, then --resume <session_id>", "Parse the default text output"),
+    ("Claude Code in CI on an untrusted repository", "claude --bare -p with explicit context and an API key", "A plain claude -p that picks up the repo's hooks and MCP servers"),
+]
+
+LABS = [
+    dict(id=11, skill="3.1", slug="claude-md-and-settings", title="Which rules does Claude Code actually follow?", core=True, minutes=15,
+         question="A team commits a deny rule Read(./data/raw_export.csv) in .claude/settings.json. A developer adds the same pattern to allow in their .claude/settings.local.json and runs claude -p with --allowedTools Read. Claude tries to read the file. What happens?",
+         options={"A": "The read is allowed, because settings.local.json is the more specific file and outranks the team's settings.json.",
+                  "B": "The read is allowed, because --allowedTools on the command line outranks both settings files and replaces their rules.",
+                  "C": "The read is denied, because deny rules are checked before allow rules, whichever file they come from.",
+                  "D": "Claude Code stops and asks the developer to approve the read, because the allow and the deny for the same file conflict."},
+         answer="C", why="Precedence decides single values such as model. Permission rules from every level are merged and checked deny first, so the team's deny matches before any allow.",
+         wrong={"A": "Applies single-value precedence to a merged permission list.", "B": "--allowedTools adds an allow rule; it can't remove a deny.", "D": "There's nothing to ask about: the deny matches first and decides."},
+         trap="The most personal or most recent file wins every setting, and CLAUDE.md files override each other.",
+         fix="CLAUDE.md files add up; settings pick one winner per value; permission lists merge and deny is checked first.",
+         see="A resolver table, then claude -p --output-format json listing the project rules and a permission_denials entry.",
+         cmds=["uv run lab.py --offline", "uv run lab.py"]),
+    dict(id=12, skill="3.1", slug="skills-and-headless-mode", title="Run a project skill headless, then resume it", core=False, minutes=15,
+         question="A nightly job runs Claude Code to check refund requests. A script must record the answer and the cost of each run, and next morning a person may ask a follow-up in the same conversation. Which approach fits?",
+         options={"A": "Run claude interactively each night, and have an operator copy the answer and the /cost figure into the log by hand.",
+                  "B": "Run claude -p --output-format json, log result, total_cost_usd and session_id, then continue with --resume <session_id>.",
+                  "C": "Run claude -p with the default text output, and parse the answer and the cost out of the printed text with a regex.",
+                  "D": "Run claude -p --output-format json for the log, then next morning start a fresh session and paste the first answer in."},
+         answer="B", why="-p runs headless; JSON output gives the answer, cost, turn count and session id in one object; --resume continues that session with its full history.",
+         wrong={"A": "Needs a person at the terminal every night, so it isn't automatable.", "C": "Text output carries no cost field to parse.", "D": "Loses the history and pays to rebuild part of it."},
+         trap="Scrape the text output, and start a fresh session for every follow-up.",
+         fix="--output-format json (or stream-json with --verbose), then --resume <session_id> to continue the same session.",
+         see="result, session_id, total_cost_usd and num_turns; the same session_id after resuming; the init event listing the skill and subagent.",
+         cmds=["uv run lab.py --offline", "uv run lab.py"]),
+]

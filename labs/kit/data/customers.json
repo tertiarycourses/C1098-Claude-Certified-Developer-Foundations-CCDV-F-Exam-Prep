@@ -1,0 +1,7 @@
+[
+ {"id": "C-1001", "name": "Mei Ling Tan", "email": "meiling.tan@example.com", "tier": "gold", "since": "2021-03-14", "country": "SG"},
+ {"id": "C-1002", "name": "Arjun Nair", "email": "arjun.nair@example.com", "tier": "standard", "since": "2024-07-02", "country": "SG"},
+ {"id": "C-1003", "name": "Sofia Reyes", "email": "sofia.reyes@example.com", "tier": "standard", "since": "2025-11-20", "country": "MY"},
+ {"id": "C-1004", "name": "Daniel Lim", "email": "daniel.lim@example.com", "tier": "gold", "since": "2020-01-09", "country": "SG"},
+ {"id": "C-1005", "name": "Hannah Okafor", "email": "hannah.okafor@example.com", "tier": "standard", "since": "2026-05-30", "country": "SG"}
+]

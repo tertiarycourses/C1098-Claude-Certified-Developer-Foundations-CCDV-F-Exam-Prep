@@ -1,0 +1,10 @@
+[
+ {"id": "K-5001", "customer": "C-1001", "item": "Trailhead 45L backpack", "amount": 189.00, "currency": "SGD", "status": "delivered", "delivered": "2026-10-28"},
+ {"id": "K-5002", "customer": "C-1001", "item": "Merino base layer", "amount": 79.00, "currency": "SGD", "status": "delivered", "delivered": "2026-09-02"},
+ {"id": "K-5003", "customer": "C-1002", "item": "Ultralight tent 2P", "amount": 649.00, "currency": "SGD", "status": "delivered", "delivered": "2026-11-05"},
+ {"id": "K-5004", "customer": "C-1003", "item": "Trekking poles (pair)", "amount": 95.00, "currency": "SGD", "status": "in_transit", "delivered": null},
+ {"id": "K-5005", "customer": "C-1004", "item": "Down sleeping bag -5C", "amount": 420.00, "currency": "SGD", "status": "delivered", "delivered": "2026-10-11"},
+ {"id": "K-5006", "customer": "C-1004", "item": "Headlamp 400lm", "amount": 49.00, "currency": "SGD", "status": "delivered", "delivered": "2026-11-08"},
+ {"id": "K-5007", "customer": "C-1005", "item": "Waterproof shell jacket", "amount": 259.00, "currency": "SGD", "status": "delivered", "delivered": "2026-11-01"},
+ {"id": "K-5008", "customer": "C-1002", "item": "Camp stove kit", "amount": 120.00, "currency": "SGD", "status": "cancelled", "delivered": null}
+]
