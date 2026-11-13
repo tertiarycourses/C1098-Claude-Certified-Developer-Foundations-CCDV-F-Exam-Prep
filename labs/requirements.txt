@@ -1,0 +1,5 @@
+# Lab environment for C1098 CCDV-F Exam Prep. Install with:  uv pip install -r requirements.txt
+anthropic==2.8.0          # Claude API SDK (Messages, streaming, batches, token counting)
+claude-agent-sdk==0.2.181 # Claude Agent SDK (bundles the Claude Code engine it runs on)
+mcp[cli]==2.3.0           # Model Context Protocol SDK: build and call MCP servers
+python-dotenv==1.2.4      # loads ANTHROPIC_API_KEY from labs/.env

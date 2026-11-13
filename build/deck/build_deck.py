@@ -142,8 +142,8 @@ def lab_slide(l, col):
         g = grow(t, 21, w - 0.44, h - 0.3, maxgrow=3, fill=0.92) or 21
         tb(s, x + 0.22, y + 0.18, w - 0.44, h - 0.28, t, g, INK, anchor=MSO_ANCHOR.MIDDLE, min_size=15)
         if i < 2: arrow(s, x + w + 0.03, y + h / 2, x + w + gap - 0.03, y + h / 2, GREY, 2.5)
-    box(s, L, yc, 2.45, ch, f"**Lab {l['id']:02d}**\nKestrel support desk", col, WHITE, 15, None, shape=MSO_SHAPE.RECTANGLE, min_size=13.5)
-    code(s, L + 2.45, yc, R - L - 2.45, ch, cmds, 15, f"From labs/{l['folder']}/  ·  guide: README.md in that folder", min_size=12)
+    box(s, L, yc, 2.45, ch, f"**Lab {l['id']}**\nDomain {l['domain']} · lab {l['n']}", col, WHITE, 15, None, shape=MSO_SHAPE.RECTANGLE, min_size=13.5)
+    code(s, L + 2.45, yc, R - L - 2.45, ch, cmds, 15, f"labs/{l['folder']}/", min_size=12)
     return s
 
 
@@ -152,7 +152,8 @@ def lab_notes(l):
          "Original exam-style question written for this course from the exam guide. It is not a real exam item.", "", l["question"], ""]
     o += [f"{k}. {v}" for k, v in sorted(l["options"].items())]
     o += ["", f"Answer: {l['answer']}. {l['why']}", ""] + [f"Why {k} fails: {v}" for k, v in sorted(l["wrong"].items())]
-    o += ["", "Run: " + " ; ".join(l["cmds"]), "Every lab also runs with --offline (scripted replies, no sign-in, no cost)."]
+    o += ["", "Goal: " + l["goal"], "Files: " + ", ".join(l["files"]), "Run: " + " ; ".join(l["cmds"]),
+          "Run from the lab folder with the labs .venv active. Every call uses claude-haiku-5-5 and reads ANTHROPIC_API_KEY from labs/.env. The README in the folder has the step-by-step instructions."]
     return "\n".join(o)
 
 
@@ -187,7 +188,7 @@ card(s, L, BT + 3.2, R - L, BB - BT - 3.2, "Course repository", CO.REPO.replace(
 def day_rows(day):
     rows = []
     for b in day:
-        rows.append([f"{b['start']} to {b['end']}", b["name"], CO.lab_ids(CO.block_labs(b)) if b["kind"] == "topic" else ("Lab 02 --offline" if b["kind"] == "admin" else "")])
+        rows.append([f"{b['start']} to {b['end']}", b["name"], CO.lab_ids(CO.block_labs(b)) if b["kind"] == "topic" else ("Setup check" if b["kind"] == "admin" else "")])
     return rows
 s = page("COURSE OUTLINE", "Lesson Plan · Day 1", "Each topic alternates concept and lab. Nothing waits until the end.")
 matrix(s, ["Time", "Session", "Labs in class"], day_rows(CO.DAY1), [2.3, 6.6, 3.35], size=16, hh=0.44)
@@ -199,8 +200,8 @@ s = page("LEARNING OUTCOMES  ·  ONE PER EXAM DOMAIN", "What you will be able to
 rows = [[f"LO{d.DOMAIN}", d.LO] for d in DOMS]
 matrix(s, ["", "By the end of the course, you will be able to:"], rows, [0.9, 11.35], y=1.3, size=15, hh=0.38, min_size=12.5)
 s = page("HOW YOU'LL LEARN", "Concept, question, lab, evidence", "Every skill runs the same loop, so the exam's way of asking becomes familiar.", VIOLET)
-chevrons(s, ["Demonstrate: the concept on one slide", "Ask: an exam-style question, you pick", "Build: run the lab, live or --offline", "Verify: read the evidence and checks", "Recap: best answer vs tempting answer"], y=BT + 0.45, h=2.4, size=17)
-card(s, L, BT + 3.25, 6.05, BB - BT - 3.25, "Every lab, two ways", "Live: calls Claude through your own sign-in, about 0.1 US cents a run on Haiku.\n--offline: scripted replies, free, same code path.", TEAL, size=17)
+chevrons(s, ["Demonstrate: the concept on one slide", "Ask: an exam-style question, you pick", "Build: run the lab's curl or Python script", "Verify: read the evidence and checks", "Recap: best answer vs tempting answer"], y=BT + 0.45, h=2.4, size=17)
+card(s, L, BT + 3.25, 6.05, BB - BT - 3.25, "Simple first, then the task", "Each domain starts from one plain API call and builds up to its exam tasks. Every lab runs on Claude Haiku 5.5.", TEAL, size=17)
 card(s, L + 6.2, BT + 3.25, 6.05, BB - BT - 3.25, "Questions are original", "Written for this course from the exam guide. They teach the reasoning; they are not real exam items.", RED, size=17)
 
 # ---------------------------------------------------------------- 11-14 the exam
@@ -231,12 +232,12 @@ matrix(s, ["Heaviest skills", "Weight", "Topic"], [["Claude Application Design",
 s = page("CCDV-F · ONE MECHANISM, SEVERAL DOMAINS", "Learn it once, score it three times", "Low domain weights understate a mechanism that the blueprint lists under several headings.",
          notes="From the wiki's Reading the Blueprint, section 2. Claude Code is only 3.1% as a domain, but CLAUDE.md and settings.json also sit in Configuration Management (D2), hooks in Agent Construction (D1) and Claude Hooks (D7).")
 matrix(s, ["Mechanism", "Where the blueprint lists it", "Taught in"], [
-    ["Hooks", "Agent Construction (D1), Claude Hooks (D7), Guardrails (D7)", "Labs 02, 24"],
-    ["CLAUDE.md and settings.json", "Configuration Management (D2), Claude Code Operation (D3)", "Labs 10, 11"],
-    ["Prompt caching", "Claude API Mechanics (D2), Cost and Token Management (D5)", "Lab 18"],
-    ["Subagents and context isolation", "Agent Architecture and Patterns (D1), Context Engineering (D6)", "Labs 03, 19"],
-    ["Tool schemas", "API Mechanics, Application Design (D2), Tools (D8), Output Handling (D6)", "Labs 21, 26"],
-    ["Untrusted input", "Prompt Engineering (D6), AI Application Security (D7)", "Lab 22"]], [3.3, 6.6, 2.35], size=15)
+    ["Hooks", "Agent Construction (D1), Claude Hooks (D7), Guardrails (D7)", "Labs 1.5, 7.3"],
+    ["CLAUDE.md and settings.json", "Configuration Management (D2), Claude Code Operation (D3)", "Lab 3.1"],
+    ["Prompt caching", "Claude API Mechanics (D2), Cost and Token Management (D5)", "Lab 5.5"],
+    ["Subagents and context isolation", "Agent Architecture and Patterns (D1), Context Engineering (D6)", "Labs 1.6, 6.2"],
+    ["Tool schemas", "API Mechanics, Application Design (D2), Tools (D8), Output Handling (D6)", "Labs 6.5, 8.1"],
+    ["Untrusted input", "Prompt Engineering (D6), AI Application Security (D7)", "Labs 2.8, 7.1"]], [3.3, 6.6, 2.35], size=15)
 s = page("CCDV-F · BEFORE YOU BOOK", "The exam changes on 7 December 2026", "This course follows exam guide v1.0. Check the updated guide before you prepare for a later date.", RED,
          notes="Anthropic's Partner Academy says the Developer – Foundations exam gets updated content from 7 December 2026, with updated guides available from 17 November 2026 (checked 6 November 2026). If a learner tests on or after 7 December, they should compare the new blueprint's weights and skills with this course's eight topics.\n\nWhere guide v1.0 and the live docs differ: on API version 2026-10-21, temperature, top_p and top_k return a 400; budget_tokens is replaced by adaptive thinking and effort; custom commands have merged into skills; forced tool_choice returns a 400 on Opus 5.5, Sonnet 5.5 and Fable 5.x. Know both the older pattern and the current one.")
 tiles(s, [("Updated guide: 17 Nov 2026", "Compare its domains and weights with this course's eight topics.", RED),
@@ -246,25 +247,27 @@ tiles(s, [("Updated guide: 17 Nov 2026", "Compare its domains and weights with t
 
 # ---------------------------------------------------------------- 15-17 the labs
 s = page("HOW THE PRACTICE WORKS", f"One support desk, {len(LABS)} labs, every skill", "Kestrel Outfitters sells outdoor gear. Its support desk grows from one API call to a secured, budgeted, tool-using system.",
-         notes="Every lab uses the same fictional company and data in labs/kit/data: five customers, eight orders, twelve tickets and a seven-rule support policy. Ticket T-204 carries a hidden prompt injection; T-205 carries personal data; T-206 asks for a refund above the agent's limit.")
+         notes="Every lab uses the same fictional company and data in labs/data: five customers, eight orders, twelve tickets and a seven-rule support policy. Ticket T-204 carries a hidden prompt injection; T-205 carries personal data; T-206 asks for a refund above the agent's limit.")
 f = Flow(s, cols=4, rows=1, area=(L, BT - 0.05, R, BT + 0.95), nw=2.75, nh=0.95)
-for i, (t, k) in enumerate((("Tickets, orders, policy", "start"), ("lab.py calls Claude", "proc"), ("Checks print PASS/FAIL", "dec"), ("Exam takeaway", "ok"))): f.node(f"n{i}", k, t, i, 0, size=17)
+for i, (t, k) in enumerate((("Kestrel tickets and orders", "start"), ("A curl or Python script calls Claude", "proc"), ("Read the output, change one thing", "dec"), ("Exam angle", "ok"))): f.node(f"n{i}", k, t, i, 0, size=17)
 for i in range(3): f.edge(f"n{i}", f"n{i+1}", color=GREY)
 cnt = {d.DOMAIN: len(d.LABS) for d in DOMS}
-rows = [[f"Topic {d.DOMAIN}", d.NAME, f"{d.WEIGHT}%", CO.lab_ids([l for l in LABS if l["domain"] == d.DOMAIN])] for d in DOMS]
+def lab_range(ls):
+    return f"{ls[0]['id']} to {ls[-1]['id']}  ({len(ls)} labs)" if len(ls) > 1 else f"{ls[0]['id']}  (1 lab)"
+rows = [[f"Topic {d.DOMAIN}", d.NAME, f"{d.WEIGHT}%", lab_range([l for l in LABS if l["domain"] == d.DOMAIN])] for d in DOMS]
 matrix(s, ["Topic", "Exam domain", "Weight", "Labs"], rows, [1.5, 5.4, 1.5, 3.85], y=BT + 1.15, size=14, hh=0.4, min_size=12.5)
-s = page("SETUP", "Two commands, then every lab runs", "Python and the Anthropic SDK come with uv. Your sign-in comes from ant. No API key in any file.", TEAL,
-         notes="Install uv (https://docs.astral.sh/uv/) and the Anthropic CLI, ant (Mac: brew install anthropics/tap/ant; Windows or Linux: the release zip or go install). ant auth login opens a browser; pick the Console organisation and workspace. The sign-in is a Claude Console (API) account, billed to that organisation: a claude.ai Pro or Max plan does not include API usage. If ANTHROPIC_API_KEY is set, it overrides the OAuth sign-in.\n\nNo sign-in? Every lab runs with --offline: scripted replies, the same code path, no cost.\n\nClaude Code labs (Topic 3 and Lab 24) also need Claude Code installed and signed in: claude auth login.")
-code(s, L, BT + 0.02, 7.5, 3.1, "ant auth login        # once: OAuth, no key\n\ncd labs/lab-02-agent-loop-with-a-gate\nuv run lab.py --offline   # free, scripted\nuv run lab.py             # live, your sign-in", 16, "From the course folder")
+s = page("SETUP", "One environment, one key, then every lab runs", "uv builds the Python environment from requirements.txt. Your API key lives in labs/.env, never in code.", TEAL,
+         notes="Install uv (https://docs.astral.sh/uv/). In the labs folder: uv venv creates .venv with Python 3.12; activate it; uv pip install -r requirements.txt installs the pinned anthropic SDK, the Claude Agent SDK, the MCP SDK and python-dotenv. Copy .env.example to .env and paste a Claude Console API key after ANTHROPIC_API_KEY=. The key is billed to the Console workspace; a claude.ai Pro or Max plan does not include API usage. Give the key an expiry and put the workspace on a spend limit.\n\n.env and .venv are git-ignored. Python scripts load the key with python-dotenv; the curl scripts source labs/env.sh, which reads the same file.\n\nWindows: activate with .venv\\Scripts\\Activate.ps1 and run the .sh scripts in Git Bash or WSL.\n\nThe set-up mirrors Lesson 0.3 (the developer workbench) of Superposition's 12-hour CCDV-F course on YouTube, which the lab progression follows. Research only: learners get the labs, not the video.")
+code(s, L, BT + 0.02, 7.5, 3.1, "cd labs\nuv venv --python 3.12\nsource .venv/bin/activate\nuv pip install -r requirements.txt\ncp .env.example .env   # paste your key", 16, "Once, from the course folder")
 x = L + 7.65; w = R - x
-card(s, x, BT + 0.02, w, 1.47, "Default model", "`claude-haiku-5-5` at $0.10 / $0.50 per million tokens. Pass --model to compare.", TEAL, size=16)
-card(s, x, BT + 1.63, w, 1.49, "No key in code", "The SDK finds the `ant auth login` profile by itself. ANTHROPIC_API_KEY overrides it.", RED, size=16)
-card(s, L, BT + 3.3, R - L, BB - BT - 3.3, "Claude Code labs", "Topic 3 and Lab 24 also use Claude Code, signed in with `claude auth login`. Terminal, IDE extension or the Desktop app all work.", GOLD, size=17)
+card(s, x, BT + 0.02, w, 1.47, "One model", "Every lab calls `claude-haiku-5-5`: $0.10 / $0.50 per million tokens.", TEAL, size=16)
+card(s, x, BT + 1.63, w, 1.49, "No key in code", "Scripts read ANTHROPIC_API_KEY from labs/.env, which Git ignores.", RED, size=16)
+card(s, L, BT + 3.3, R - L, BB - BT - 3.3, "Claude Agent SDK and Claude Code", "requirements.txt installs the Agent SDK, which brings its own Claude Code engine. Topics 3 and 7 also use the claude command in a terminal.", GOLD, size=17)
 s = page("HOW EACH LAB RUNS", "Pick an answer, see why, then watch it work", "The exam tests judgement. Each lab gives you a call to make, the reason, and the evidence.", ORANGE)
 f = Flow(s, cols=5, rows=1, area=(L, BT + 0.1, R, BT + 2.1), nw=2.0, nh=1.7)
-for i, (t, k) in enumerate((("Read the question", "start"), ("Pick an answer", "dec"), ("See the right answer and why", "dark"), ("Run lab.py and read the checks", "proc"), ("Change one input and rerun", "ok"))): f.node(f"n{i}", k, t, i, 0, size=17)
+for i, (t, k) in enumerate((("Read the question", "start"), ("Pick an answer", "dec"), ("Run the script: curl or Python", "proc"), ("Read the output and the answer", "dark"), ("Change one thing and rerun", "ok"))): f.node(f"n{i}", k, t, i, 0, size=17)
 for i in range(4): f.edge(f"n{i}", f"n{i+1}", color=GREY)
-card(s, L, BT + 2.4, 6.05, BB - BT - 2.4, "How to read a lab slide", "Red: the tempting design. Teal: the answer. Gold: what you should see. The code panel shows the commands, run from the lab's folder.", RED, size=17)
+card(s, L, BT + 2.4, 6.05, BB - BT - 2.4, "How to read a lab slide", "Red: the tempting design. Teal: the answer. Gold: what you should see. The code panel shows the commands to run in the lab's folder.", RED, size=17)
 card(s, L + 6.2, BT + 2.4, 6.05, BB - BT - 2.4, "Where the questions come from", "Written for this course from the exam guide's skill statements, in the guide's item style. Speaker notes explain every wrong option.", TEAL, size=17)
 
 # ---------------------------------------------------------------- topics
@@ -303,11 +306,6 @@ s = page("WHAT COMES NEXT", "Four weeks from this classroom to the exam", "Weigh
          notes="The four-week plan from the wiki's CCDV-F home page. Week 1: Domain 2 (API mechanics, streaming, batch, application design, configuration); build a small app with streaming and a batch job. Week 2: Domains 1 and 8; add a tool loop, then the same tool as an MCP server. Week 3: Domains 5 and 6; add caching, log usage, compare two models and effort levels, validate output. Week 4: Domains 7, 3, 4 and the software engineering gaps; add a hook and permissions, try injecting your own app, read a trace. Then the practice exam, and revisit what you missed.")
 chevrons(s, ["Week 1: Domain 2. Streaming and a batch job", "Week 2: Domains 1 and 8. A tool loop, then an MCP server", "Week 3: Domains 5 and 6. Caching, usage logs, validation", "Week 4: Domains 7, 3, 4. A hook, an injection test, a trace"], y=BT + 0.45, h=2.7, size=18)
 card(s, L, BT + 3.6, R - L, BB - BT - 3.6, "Then", "Sit the practice exam timed, rerun the lab behind every miss, and re-check the blueprint if you test on or after 7 December 2026.", RED, size=18)
-s = page("TEST YOURSELF", "Practice Exam", "Attempt it timed. Then rerun the lab behind anything you missed.", VIOLET)
-rect(s, L, BT + 0.1, R - L, 1.1, WHITE, VIOLET, MSO_SHAPE.RECTANGLE, 1.5)
-t_ = tb(s, L + 0.3, BT + 0.1, R - L - 0.6, 1.1, CO.PRACTICE_URL, 19, VIOLET, "Calibri", True, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE, min_size=14)
-t_.text_frame.paragraphs[0].runs[0].hyperlink.address = CO.PRACTICE_URL
-chevrons(s, ["Sit it under timed conditions: 53 items, 120 minutes", "Read every explanation, right and wrong", "Find the lab for each miss", "Retake it until you clear 80%"], y=BT + 1.75, h=3.1, size=20, cols=[VIOLET, TEAL, ORANGE, RED])
 s = page("TEST YOURSELF  ·  HOW TO THINK ON EXAM DAY", "Name the constraint, then pick the smallest fix that meets it", "The three official sample answers all follow these four rules.", RED,
          notes="Sample 1 (batch): the constraint is cost with an overnight deadline, so the Message Batches API wins; parallel synchronous calls, lower max_tokens or a smaller model don't address batch versus realtime. Sample 2 (injection): treat retrieved content as untrusted, separate it from instructions and gate sensitive actions; temperature, a polite request or a bigger model don't. Sample 3 (MCP): reuse across apps and independent maintenance means an MCP server.\n\nThe long-form reference course by Vivek Amilkanthawar (YouTube, 'Claude Certified Developer (CCDV-F): The Full Exam Prep Course, All 17 Lessons') frames every item as one of four decisions: what runs, how it calls Claude, what Claude sees and says, and whether it survives production. Research only: learners get the official guide and this course's labs.")
 tiles(s, [("1 · Find the stated constraint", "Cost, latency, reuse, audit, data residency. The right option answers that one.", ORANGE),
@@ -316,6 +314,11 @@ tiles(s, [("1 · Find the stated constraint", "Cost, latency, reuse, audit, data
           ("4 · Prefer the simplest design that works", "A workflow before an agent; one call before a workflow; the API before a framework.", GOLD)], cols=2, size=17.5, hsize=16.5)
 s = page("BEFORE YOU LEAVE", "Take the course with you", "Everything you used today is in the course repository and on the course page.", TEAL)
 chevrons(s, ["Download the slides, Learner Guide and labs", "Run every self-practice lab you skipped", "Sit the practice exam", "Book CCDV-F through the Partner Academy"], y=BT + 0.5, h=3.9, size=21)
+s = page("TEST YOURSELF", "Practice Exam", "Your last step: 53 items, 120 minutes, scored by domain. Then rerun the lab behind anything you missed.", VIOLET)
+rect(s, L, BT + 0.1, R - L, 1.1, WHITE, VIOLET, MSO_SHAPE.RECTANGLE, 1.5)
+t_ = tb(s, L + 0.3, BT + 0.1, R - L - 0.6, 1.1, CO.PRACTICE_URL, 19, VIOLET, "Calibri", True, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE, min_size=14)
+t_.text_frame.paragraphs[0].runs[0].hyperlink.address = CO.PRACTICE_URL
+chevrons(s, ["Sit it under timed conditions: 53 items, 120 minutes", "Read every explanation, right and wrong", "Find the lab for each miss (Lab 1.1 to 8.5)", "Retake it until you clear 80%"], y=BT + 1.75, h=3.1, size=20, cols=[VIOLET, TEAL, ORANGE, RED])
 s = new(DARK); hero(s)
 tb(s, 0.9, 2.1, 9, 1.3, "Thank You", 66, WHITE, "Cambria", True)
 tb(s, 0.9, 3.5, 9, 1.1, "Build it, break it on purpose, and keep the evidence.", 24, C("E6E2D8"))

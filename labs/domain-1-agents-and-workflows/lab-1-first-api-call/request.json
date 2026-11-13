@@ -1,0 +1,8 @@
+{
+  "model": "claude-haiku-5-5",
+  "max_tokens": 1024,
+  "system": "You answer for the Kestrel Outfitters support desk. Reply in one or two sentences.",
+  "messages": [
+    {"role": "user", "content": "My Trailhead 45L backpack strap tore on the second hike. What are my options?"}
+  ]
+}

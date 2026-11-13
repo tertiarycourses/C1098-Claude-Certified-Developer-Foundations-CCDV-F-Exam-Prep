@@ -1,0 +1,19 @@
+{
+  "model": "claude-haiku-5-5",
+  "max_tokens": 1024,
+  "system": "You answer for the Kestrel Outfitters support desk. Use the tools to look things up; never guess order details.",
+  "tools": [
+    {
+      "name": "get_order",
+      "description": "Look up one Kestrel order by its id (for example K-5003). Returns the item, amount, status and delivery date. Use it whenever the customer mentions an order id.",
+      "input_schema": {
+        "type": "object",
+        "properties": {"order_id": {"type": "string", "description": "The order id, such as K-5003"}},
+        "required": ["order_id"]
+      }
+    }
+  ],
+  "messages": [
+    {"role": "user", "content": "Has my order K-5004 been delivered yet?"}
+  ]
+}

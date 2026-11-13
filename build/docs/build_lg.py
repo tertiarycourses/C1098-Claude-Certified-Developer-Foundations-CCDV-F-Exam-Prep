@@ -47,25 +47,30 @@ w.h("How to Use This Guide")
 w.p("This guide is your companion for the two days and your reference afterwards. Each topic is one exam domain. Inside it, each skill follows the same rhythm "
     "as the slides: what the exam guide measures, the idea explained, a diagram, the points to remember, the traps the exam sets, then the lab that lets you "
     "prove it on a working system.")
-w.p("**A lab** is one exam-style question plus a small program, `lab.py`, that runs the right design (and often the tempting one behind a flag) and prints "
-    "evidence with PASS/FAIL checks. All labs use the same fictional company, Kestrel Outfitters, an outdoor-gear shop whose support desk you build up "
-    f"across the course. There are {len(LABS)} labs: {sum(l['core'] for l in LABS)} run in class and the rest are for self-practice.")
+w.p("**A lab** is a small, runnable exercise: a curl script, a Python script, or both, with a step-by-step README. Labs are numbered by exam domain, "
+    "Lab 1.1 to Lab 8.5, and each domain starts from one plain API call and builds up to the tasks the exam guide lists. All labs use the same fictional "
+    f"company, Kestrel Outfitters, an outdoor-gear shop whose support desk you build up across the course. There are {len(LABS)} labs: "
+    f"{sum(l['core'] for l in LABS)} run in class and the rest are for self-practice. Each lab ends with an exam-style question.")
 w.p("**The questions are original.** They were written for this course from the exam guide's skill statements, in the exam's style. They teach the reasoning; "
     "they are not real exam items.")
 w.h("Before You Start")
-w.p("Ten minutes here saves every lab later. You need three things: `uv`, which brings Python and the Anthropic SDK; the Anthropic CLI, `ant`, for your sign-in; "
-    "and, for Topic 3 and Lab 24, Claude Code.")
-w.numbered(["Install uv: https://docs.astral.sh/uv/",
-            "Install the Anthropic CLI, `ant`. Mac: `brew install anthropics/tap/ant`. Windows or Linux: the release zip from https://github.com/anthropics/anthropic-cli/releases",
-            "Sign in once: `ant auth login`. Approve in the browser and pick your Claude Console organisation and workspace. Check with `ant auth status`.",
-            "Open a terminal in any lab folder and run `uv run lab.py --offline`, then `uv run lab.py`.",
-            "For Claude Code labs, install Claude Code (https://code.claude.com/docs/en/overview) and sign in with `claude auth login`."])
-w.code("ant auth login\ncd labs/lab-02-agent-loop-with-a-gate\nuv run lab.py --offline   # scripted replies: free, no sign-in\nuv run lab.py             # live: your sign-in, about 0.1 US cents")
-w.box("**No key in any file.** The SDK finds credentials in this order: ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN, then the `ant auth login` profile. "
-      "If ANTHROPIC_API_KEY is set, it overrides your sign-in. The sign-in is a Claude Console (API) account; a claude.ai Pro or Max plan does not include API usage.")
-w.p("**Spend.** Labs default to `claude-haiku-5-5` ($0.10 input / $0.50 output per million tokens). A live run usually costs 0.1 to 2 US cents. "
-    "Pass `--model claude-sonnet-5-5` to compare. With `--offline`, every lab runs the same code with scripted replies and costs nothing.")
-w.p("**Run from a terminal, not the editor's Run button.** The Run button uses whatever interpreter is selected, which may lack the `anthropic` package. `uv run` installs it from the script header.")
+w.p("Fifteen minutes here saves every lab later. You need `uv`, which installs Python and the packages; a Claude API key; `curl`, which macOS, Linux and "
+    "Windows 10 or later already have; and, for Topic 3 and Lab 7.3, Claude Code.")
+w.numbered(["Install uv: https://docs.astral.sh/uv/ (Mac or Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`).",
+            "Create an API key in the Claude Console (https://platform.claude.com/settings/keys). Give it an expiry and put its workspace on a spend limit. A claude.ai Pro or Max plan does not include API usage.",
+            "In the `labs` folder, build the environment: `uv venv --python 3.12`, activate it, then `uv pip install -r requirements.txt`. This installs the Anthropic SDK, the Claude Agent SDK, the MCP SDK and python-dotenv at pinned versions.",
+            "Copy `.env.example` to `.env` and paste your key after `ANTHROPIC_API_KEY=`. Git ignores `.env`, so the key never reaches your repository.",
+            "Check it: in `labs/domain-1-agents-and-workflows/lab-1-first-api-call`, run `bash call.sh`, then `python first_call.py`. Both should print a reply and `stop_reason: end_turn`.",
+            "For Topic 3 and Lab 7.3, install Claude Code with the native installer (https://code.claude.com/docs/en/setup). With ANTHROPIC_API_KEY set, `claude -p` bills that key."])
+w.code("cd labs\nuv venv --python 3.12\nsource .venv/bin/activate          # Windows: .venv\\Scripts\\Activate.ps1\n"
+       "uv pip install -r requirements.txt\ncp .env.example .env                # then paste your key into .env\n"
+       "cd domain-1-agents-and-workflows/lab-1-first-api-call\nbash call.sh\npython first_call.py")
+w.box("**No key in any file you share.** Python scripts load the key with `load_dotenv()` and the SDK reads `ANTHROPIC_API_KEY` from the environment; "
+      "the curl scripts source `labs/env.sh`, which reads the same `.env`. Never paste the key into code, a prompt, CLAUDE.md or a commit.")
+w.p("**Spend.** Every lab uses `claude-haiku-5-5` ($0.10 input / $0.50 output per million tokens). A run usually costs well under 2 US cents, and the whole lab set "
+    "costs a few US cents per learner.")
+w.p("**On Windows,** run the `.sh` scripts in Git Bash or WSL; the Python scripts run in any terminal with the environment active. Run scripts from a terminal "
+    "in the lab's folder, not the editor's Run button, so they find their files and the environment.")
 
 w.h("The CCDV-F Exam", page_break=True)
 w.p("The Claude Certified Developer – Foundations certification validates that you can build, integrate and ship production-grade applications, agents and "
@@ -96,7 +101,8 @@ for d in DOMS:
         for l in [x for x in mine if x["skill"] == k]:
             steps, run, change = readme_parts(l["folder"])
             w.h(f"Key Concepts for Lab {l['id']}: {l['title']}", 3)
-            w.p(f"Folder `labs/{l['folder']}` · {'in class' if l['core'] else 'self-practice'} · about {l['minutes']} minutes.")
+            w.p(f"Folder `labs/{l['folder']}` · {'in class' if l['core'] else 'self-practice'} · about {l['minutes']} minutes. "
+                f"{l['goal']} Files: " + ", ".join(f"`{f}`" for f in l["files"]) + ".")
             w.p(f"**The question.** {l['question']}", after=3)
             w.bullets([f"**{k_}.** {t}" for k_, t in sorted(l["options"].items())])
             w.p(f"**Answer: {l['answer']}.** {l['why']}")
@@ -123,6 +129,13 @@ w.table(["Week", "Focus", "Build"], [["1", "Domain 2: API mechanics, streaming, 
                                      ["3", "Domains 5 and 6", "Caching, usage logging, two models and effort levels, output validation"],
                                      ["4", "Domains 7, 3, 4 and software engineering gaps", "A hook and permissions, an injection test on your own app, a trace read end to end"],
                                      ["Then", "Practice exam, then revisit every miss", "Re-check the blueprint if you test on or after 7 December 2026"]], (0.6, 3.0, 2.9))
+w.h("Practice Exam")
+w.p("Finish the course with a full, timed practice exam in the CCDV-F format: 53 items in 120 minutes, weighted like the official blueprint, with an explanation for every option.")
+w.box(f"**Practice exam:** {CO.PRACTICE_URL}")
+w.numbered(["Sit it under exam conditions: 120 minutes, no notes, one sitting.",
+            "Read every explanation, for the items you got right as well as the ones you missed.",
+            "For each miss, find its domain and rerun that domain's labs (Lab 1.1 to Lab 8.5), starting with the lab's Exam angle.",
+            "Retake it until you score 80% or more, then book the exam."])
 w.h("Glossary")
 GL = [("Adaptive thinking", "Claude decides when and how much to think. Set with `thinking: {type: \"adaptive\"}`; depth is tuned with effort."),
       ("Agent", "A loop in which the model chooses the next step, usually a tool call, from what it has found so far."),

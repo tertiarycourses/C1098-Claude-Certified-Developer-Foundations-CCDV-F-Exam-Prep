@@ -66,7 +66,8 @@ w.bullets([f"**LO{d.DOMAIN}** ({d.NAME}, {d.WEIGHT}% of the exam): {d.LO}" for d
 w.h("Daily Schedule", page_break=True)
 core = [l for l in LABS if l["core"]]
 w.p(f"{len(core)} labs run in class. The other {len(LABS) - len(core)} are self-practice; each still has its own slides and its own folder. "
-    "Every lab runs live through the learner's own Claude sign-in, or with --offline using scripted replies at no cost.")
+    "Labs are numbered by domain (Lab 1.1 to Lab 8.5) and live in one folder per domain. Each domain starts from one plain API call and builds up to its tasks. "
+    "Every lab is a curl or Python script run on Claude Haiku 5.5, with the API key read from labs/.env.")
 WD = (0.95, 0.5, 2.9, 1.35, 0.8)
 w.h("Day 1", 2); w.table(["Time", "Min", "Topic / Activity", "Method", "Slides"], rows(CO.DAY1), WD)
 w.p("Day 1 total: 450 minutes (7.5 hours) of instruction, excluding a 30-minute lunch.")
@@ -75,7 +76,8 @@ w.p("Day 2 total: 450 minutes (7.5 hours) of instruction, excluding a 30-minute 
 w.h("Opening · Slides 1–" + str(tr(1)[0] - 1), page_break=True)
 w.p("Welcome, trainer introduction, ground rules and where the course material is. Then the exam: 53 items in 120 minutes, the eight domain weights, "
     "where the points are (Domain 2 is a third of the exam; a fifth is general software engineering), mechanisms that appear in several domains, and the "
-    "7 December 2026 exam update. Finish with setup: every learner signs in with `ant auth login` and runs Lab 02 with `--offline` before the first topic.")
+    "7 December 2026 exam update. Finish with setup: every learner builds the uv environment in `labs` (`uv venv`, then `uv pip install -r requirements.txt`), "
+    "copies `.env.example` to `.env` with their API key, and checks it with `bash call.sh` from Lab 1.1.")
 for d in DOMS:
     a, z = tr(d.DOMAIN)
     mine = [l for l in LABS if l["domain"] == d.DOMAIN]
@@ -94,15 +96,16 @@ for d in DOMS:
 w.h("Learning Reinforcement", page_break=True)
 w.p("Learning is reinforced in four ways during and after class:")
 w.bullets(["**Exam-style questions:** every lab opens with an original question in the exam's style. Learners commit to an answer before the reveal, then the speaker notes explain why each wrong option fails.",
-           "**Evidence, not opinion:** every lab ends with PASS/FAIL checks and an exam takeaway. Ask learners to read one check aloud and say what would make it fail.",
+           "**Evidence, not opinion:** every lab prints what Claude actually returned: content blocks, stop_reason, tokens and cost. Ask learners to read one field aloud and say what would change it, then do the README's Change one thing.",
            "**Topic recaps:** each topic closes with a best-answer-versus-tempting-answer slide. Use it as a two-minute quiz: cover the right-hand columns and ask the room.",
            f"**Practice exam and plan:** on Day 2 learners start the timed practice exam ({CO.PRACTICE_URL}) and leave with a four-week study plan in weight order."])
 w.h("Resources Required")
 w.bullets([f"Trainer deck v{CO.VERSION} ({TOT} slides, PPTX) with speaker notes, and the learner slides (PDF).",
-           f"Learner Guide v{CO.VERSION} and the `labs` folder ({len(LABS)} labs, each with lab.py and a README).",
-           "A laptop per learner with internet access, `uv` (https://docs.astral.sh/uv/) and the Anthropic CLI, `ant`, signed in with `ant auth login` to a Claude Console organisation. A claude.ai Pro or Max plan does not include API usage.",
-           "Claude Code installed and signed in (`claude auth login`) for Topic 3 and Lab 24.",
-           "A small API budget: a live lab costs about 0.1 to 2 US cents on the default model, `claude-haiku-5-5`. Without a sign-in, every lab runs with `--offline` at no cost.",
+           f"Learner Guide v{CO.VERSION} and the `labs` folder ({len(LABS)} labs in eight domain folders, each lab with its scripts and a step-by-step README).",
+           "A laptop per learner with internet access, `uv` (https://docs.astral.sh/uv/), `curl`, and Git Bash or WSL on Windows for the `.sh` scripts.",
+           "A Claude Console API key per learner (or a shared workspace key with a spend limit and an expiry), pasted into `labs/.env`. A claude.ai Pro or Max plan does not include API usage.",
+           "Claude Code installed (native installer) for Topic 3 and Lab 7.3. With ANTHROPIC_API_KEY set, `claude -p` bills the same key.",
+           "A small API budget: every lab uses `claude-haiku-5-5` ($0.10 / $0.50 per million tokens), and a run usually costs well under 2 US cents.",
            "Projector, whiteboard and markers."])
 pdf, total = w.finish(Path(CO.ROOT) / "courseware" / f"{CO.LP}.docx")
 print("LP pages", total, pdf)

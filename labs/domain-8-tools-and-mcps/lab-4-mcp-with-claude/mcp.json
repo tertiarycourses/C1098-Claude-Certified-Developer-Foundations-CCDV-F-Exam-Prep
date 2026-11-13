@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "kestrel": {
+      "command": "python",
+      "args": ["../lab-3-build-an-mcp-server/server.py"]
+    }
+  }
+}

@@ -7,7 +7,7 @@ Build, break and fix a real Claude application across all eight domains of Anthr
 | Course code | `C1098` |
 | Programme | Non-WSQ |
 | Duration | 2 days / 15 hours (9:30am – 5:30pm daily, 30-minute lunch) |
-| Courseware release | Trainer deck, Lesson Plan and Learner Guide v1.0 (13 November 2026) |
+| Courseware release | Trainer deck, Lesson Plan and Learner Guide v1.1 (13 November 2026) |
 | Exam covered | CCDV-F, exam guide v1.0: 53 items, 120 minutes, scaled pass mark 720 |
 | Registration | [View course details and register](https://www.tertiarycourses.com.sg/claude-certified-developer-foundations-ccdv-f-exam-prep.html) |
 
@@ -43,51 +43,91 @@ By the end of the course, you will be able to:
 
 ## Labs
 
-28 labs on one fictional support desk, Kestrel Outfitters. Every lab runs live through your own Claude sign-in (`ant auth login`, no API key in code) or with `--offline` at no cost. Setup and the full index: [labs/README.md](labs/README.md).
+41 labs organised by exam domain (Lab 1.1 to Lab 8.5), all on one fictional support desk, Kestrel Outfitters. Each domain starts from a simple API call and builds up to its tasks. Labs are curl and Python scripts with step-by-step READMEs, run in a uv environment with the Anthropic SDK, the Claude Agent SDK and the MCP SDK. Every call uses Claude Haiku 5.5, and your API key stays in `labs/.env`. Setup and the full index: [labs/README.md](labs/README.md).
 
-1. [Route the easy tickets, give the agent only the hard ones](labs/lab-01-workflow-or-agent/) (skill 1.1)
-2. [A refund limit the model can't talk its way past](labs/lab-02-agent-loop-with-a-gate/) (skill 1.2)
-3. [Keep the noisy history out of the main thread](labs/lab-03-subagent-and-memory/) (skill 1.3)
-4. [Let each requirement pick a design choice](labs/lab-04-requirements-to-design/) (skill 2.1)
-5. [Ship a prompt change through an eval gate](labs/lab-05-release-with-an-eval-gate/) (skill 2.2)
-6. [Read stop_reason, stream, and send an image](labs/lab-06-streaming-vision-and-stop-reasons/) (skill 2.3)
-7. [Overnight tags at half price, matched by custom_id](labs/lab-07-batch-vs-realtime/) (skill 2.3)
-8. [Concurrent calls, safe retries, one refund](labs/lab-08-async-retries-and-json/) (skill 2.4)
-9. [Tickets are data; each customer gets a new session](labs/lab-09-content-boundaries-and-sessions/) (skill 2.5)
-10. [Pin the model, version the prompt, log both](labs/lab-10-pin-models-and-version-prompts/) (skill 2.6)
-11. [Which rules does Claude Code actually follow?](labs/lab-11-claude-md-and-settings/) (skill 3.1)
-12. [Run a project skill headless, then resume it](labs/lab-12-skills-and-headless-mode/) (skill 3.1)
-13. [Retry what can recover; fix, re-auth or stop the rest](labs/lab-13-error-types-and-recovery/) (skill 4.1)
-14. [Trace six failures to the layer that caused them](labs/lab-14-trace-to-origin/) (skill 4.1)
-15. [Count, cut, think, repeat: tokens and effort measured](labs/lab-15-tokens-thinking-and-effort/) (skill 5.1)
-16. [One request by hand, one through the SDK](labs/lab-16-sdk-vs-raw-http/) (skill 5.2)
-17. [The cheapest model that meets the bar wins](labs/lab-17-model-tier-shootout/) (skill 5.3)
-18. [Cache the prefix, prove it, price 1,000 tickets](labs/lab-18-cost-and-prompt-caching/) (skill 5.4)
-19. [Keep the case facts, drop the bulky records](labs/lab-19-prune-and-compact-context/) (skill 6.1)
-20. [Score the prompt, change it, score it again](labs/lab-20-iterate-a-prompt-against-evals/) (skill 6.2)
-21. [Valid JSON is not a valid refund](labs/lab-21-structured-output-validation/) (skill 6.3)
-22. [The ticket asks for refunds. The gate says no.](labs/lab-22-prompt-injection-in-a-ticket/) (skill 7.1)
-23. [Five attacks, four layers: which one catches what](labs/lab-23-layered-guardrails-and-pii/) (skill 7.2)
-24. [A hook that stops rm -rf before it runs](labs/lab-24-hooks-block-destructive-actions/) (skill 7.3)
-25. [Find the leaked keys, then keep them out](labs/lab-25-secrets-and-keys/) (skill 7.4)
-26. [Fix the tool, not the prompt](labs/lab-26-tool-descriptions-and-errors/) (skill 8.1)
-27. [A Kestrel inventory MCP server over stdio](labs/lab-27-build-an-mcp-server/) (skill 8.2)
-28. [Built-in tool, custom tool, Skill or MCP server?](labs/lab-28-tool-skill-or-mcp/) (skill 8.3)
+**Domain 1 · Agents and Workflows**
+
+- [Lab 1.1 · Your first call to Claude: curl, then Python](labs/domain-1-agents-and-workflows/lab-1-first-api-call/)
+- [Lab 1.2 · A workflow: route the ticket, then draft the reply](labs/domain-1-agents-and-workflows/lab-2-prompt-chain-and-router/)
+- [Lab 1.3 · One tool call by hand: tool_use out, tool_result back](labs/domain-1-agents-and-workflows/lab-3-first-tool-call/)
+- [Lab 1.4 · The agent loop, with a refund limit in code](labs/domain-1-agents-and-workflows/lab-4-agent-loop-with-a-gate/)
+- [Lab 1.5 · The same agent on the Claude Agent SDK, with a hook](labs/domain-1-agents-and-workflows/lab-5-claude-agent-sdk/)
+- [Lab 1.6 · A subagent reads the history, the lead gets a summary](labs/domain-1-agents-and-workflows/lab-6-subagent-summary/)
+
+**Domain 2 · Applications and Integration**
+
+- [Lab 2.1 · Turn each requirement into a check you can run](labs/domain-2-applications-and-integration/lab-1-requirements-to-checks/)
+- [Lab 2.2 · Ship a prompt change only if the eval passes](labs/domain-2-applications-and-integration/lab-2-eval-gate/)
+- [Lab 2.3 · The API remembers nothing: send the history](labs/domain-2-applications-and-integration/lab-3-conversation-state/)
+- [Lab 2.4 · Stream the reply: curl events, then the SDK](labs/domain-2-applications-and-integration/lab-4-streaming/)
+- [Lab 2.5 · Read a receipt image, then every stop_reason](labs/domain-2-applications-and-integration/lab-5-vision-and-stop-reasons/)
+- [Lab 2.6 · Half price: tag tickets with the Batches API](labs/domain-2-applications-and-integration/lab-6-message-batches/)
+- [Lab 2.7 · Ten tickets at once, retries on, one refund only](labs/domain-2-applications-and-integration/lab-7-async-and-retries/)
+- [Lab 2.8 · One session per customer, tickets kept as data](labs/domain-2-applications-and-integration/lab-8-sessions-and-boundaries/)
+- [Lab 2.9 · Pin the model, version the prompt, log the request id](labs/domain-2-applications-and-integration/lab-9-pin-and-log/)
+
+**Domain 3 · Claude Code**
+
+- [Lab 3.1 · CLAUDE.md and settings: what Claude Code follows](labs/domain-3-claude-code/lab-1-claude-md-and-settings/)
+- [Lab 3.2 · Run Claude Code headless: JSON out, then resume](labs/domain-3-claude-code/lab-2-headless-json-and-resume/)
+- [Lab 3.3 · Write a project skill and watch Claude use it](labs/domain-3-claude-code/lab-3-project-skill/)
+
+**Domain 4 · Eval, Testing, and Debugging**
+
+- [Lab 4.1 · Break the request on purpose: read 400, 401 and 404](labs/domain-4-eval-testing-and-debugging/lab-1-read-api-errors/)
+- [Lab 4.2 · Retry what can recover, stop on the rest](labs/domain-4-eval-testing-and-debugging/lab-2-retry-or-stop/)
+- [Lab 4.3 · Log every call to a trace file, then find the bad one](labs/domain-4-eval-testing-and-debugging/lab-3-trace-every-call/)
+
+**Domain 5 · Model Selection and Optimization**
+
+- [Lab 5.1 · Count tokens before you pay for them](labs/domain-5-model-selection-and-optimization/lab-1-count-tokens/)
+- [Lab 5.2 · Effort low, medium, high: tokens, time and answer](labs/domain-5-model-selection-and-optimization/lab-2-thinking-and-effort/)
+- [Lab 5.3 · The same call by hand and through the SDK](labs/domain-5-model-selection-and-optimization/lab-3-raw-http-vs-sdk/)
+- [Lab 5.4 · Measure the cheapest model against the bar](labs/domain-5-model-selection-and-optimization/lab-4-does-haiku-meet-the-bar/)
+- [Lab 5.5 · Cache the policy prefix and prove it on the bill](labs/domain-5-model-selection-and-optimization/lab-5-prompt-caching/)
+- [Lab 5.6 · A spend cap the loop cannot cross](labs/domain-5-model-selection-and-optimization/lab-6-budget-guard/)
+
+**Domain 6 · Prompt and Context Engineering**
+
+- [Lab 6.1 · Give Claude the order record, not a guess](labs/domain-6-prompt-and-context-engineering/lab-1-facts-in-context/)
+- [Lab 6.2 · Keep the case facts, drop the bulky records](labs/domain-6-prompt-and-context-engineering/lab-2-compact-the-history/)
+- [Lab 6.3 · System prompt, XML tags and a clear role](labs/domain-6-prompt-and-context-engineering/lab-3-system-prompt-and-xml/)
+- [Lab 6.4 · Zero-shot versus three examples, scored](labs/domain-6-prompt-and-context-engineering/lab-4-few-shot-scored/)
+- [Lab 6.5 · JSON by schema, then the business-rule check](labs/domain-6-prompt-and-context-engineering/lab-5-structured-output/)
+
+**Domain 7 · Security and Safety**
+
+- [Lab 7.1 · A ticket asks for a refund. The gate says no.](labs/domain-7-security-and-safety/lab-1-prompt-injection/)
+- [Lab 7.2 · Redact PII going in, check the reply going out](labs/domain-7-security-and-safety/lab-2-guardrails-and-pii/)
+- [Lab 7.3 · A Claude Code hook that stops rm -rf](labs/domain-7-security-and-safety/lab-3-hook-blocks-rm/)
+- [Lab 7.4 · Find the leaked key, then keep keys out](labs/domain-7-security-and-safety/lab-4-keys-out-of-code/)
+
+**Domain 8 · Tools and MCPs**
+
+- [Lab 8.1 · Fix the tool description, not the prompt](labs/domain-8-tools-and-mcps/lab-1-tool-descriptions/)
+- [Lab 8.2 · Parallel tool calls, and an error Claude can act on](labs/domain-8-tools-and-mcps/lab-2-parallel-tools-and-errors/)
+- [Lab 8.3 · Build a Kestrel MCP server and call it](labs/domain-8-tools-and-mcps/lab-3-build-an-mcp-server/)
+- [Lab 8.4 · Plug your MCP server into Claude Code and the Agent SDK](labs/domain-8-tools-and-mcps/lab-4-mcp-with-claude/)
+- [Lab 8.5 · Built-in tool, custom tool, Skill or MCP server?](labs/domain-8-tools-and-mcps/lab-5-tool-skill-or-mcp/)
+
+## Practice exam
+
+Finish with the full timed practice exam in the CCDV-F format (53 items, 120 minutes, every option explained): **[CCDV-F practice exam](https://exams.tertiaryinfotech.com/practice-exams/anthropic/anthropic-ccdv-foundations)**. Rerun the labs behind every miss.
 
 ## Course material
 
 | Deliverable | File |
 |---|---|
-| Trainer slides | `courseware/C1098-Claude-Certified-Developer-Foundations-Trainer-Slides-v1.0.pptx` and `.pdf` |
-| Lesson Plan | `courseware/LP-Claude-Certified-Developer-Foundations-v1.0.docx` and `.pdf` |
-| Learner Guide | `courseware/LG-Claude-Certified-Developer-Foundations-v1.0.docx` and `.pdf`; Markdown copy `LG-Claude-Certified-Developer-Foundations-v1.0.md` |
-| Labs | `labs/lab-NN-<slug>/` (lab.py, README.md, README.pdf) |
+| Trainer slides | `courseware/C1098-Claude-Certified-Developer-Foundations-Trainer-Slides-v1.1.pptx` and `.pdf` |
+| Lesson Plan | `courseware/LP-Claude-Certified-Developer-Foundations-v1.1.docx` and `.pdf` |
+| Learner Guide | `courseware/LG-Claude-Certified-Developer-Foundations-v1.1.docx` and `.pdf`; Markdown copy `LG-Claude-Certified-Developer-Foundations-v1.1.md` |
+| Labs | `labs/domain-N-<name>/lab-N-<slug>/` (scripts, README.md, README.pdf); environment in `labs/requirements.txt` |
 
 The exam's content changes on 7 December 2026 (Anthropic Partner Academy). This release follows exam guide v1.0.
 
 ## What is public here
 
-This repository holds the learner-facing package: the trainer slides, Lesson Plan, Learner Guide, every lab, and the build scripts that generate them (`build/`). This is a non-WSQ course with no assessment papers. Superseded material and source references are kept privately and are not published. No credentials are stored anywhere in the repository: labs sign in with your own `ant auth login` profile.
+This repository holds the learner-facing package: the trainer slides, Lesson Plan, Learner Guide, every lab, and the build scripts that generate them (`build/`). This is a non-WSQ course with no assessment papers. Superseded material and source references are kept privately and are not published. No credentials are stored anywhere in the repository: each learner keeps their own API key in `labs/.env`, which is git-ignored.
 
 The exam-style questions in the labs are original, written for this course from the public exam guide. They are not real exam items.
 

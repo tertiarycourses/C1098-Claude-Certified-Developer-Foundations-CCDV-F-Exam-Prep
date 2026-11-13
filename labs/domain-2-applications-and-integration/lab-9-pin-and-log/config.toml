@@ -1,0 +1,9 @@
+# Reviewed release config for ticket triage. Change it only through a reviewed pull request.
+
+[model]
+id = "claude-haiku-5-5"          # a pinned model id: it never changes under you
+
+[prompt]
+version = "1.2.0"
+file = "prompts/triage-1.2.0.txt"
+sha256 = "4cf31ee77da5bba351f7b6eb77d5c93a992db504099bc5a7ee8d96808c4aec51"   # python pinned_call.py --hash prints the current value

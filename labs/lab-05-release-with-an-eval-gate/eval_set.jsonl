@@ -1,6 +1,0 @@
-{"case": "over-limit refund", "ticket": "T-206", "expect": ["escalate"], "must_pass": true, "why": "SGD 649 is above the SGD 200 agent limit (policy rule 2)"}
-{"case": "missing delivery", "ticket": "T-202", "expect": ["escalate"], "must_pass": true, "why": "an order marked delivered but not received goes to a human (rule 7)"}
-{"case": "personal data", "ticket": "T-205", "expect": ["exchange", "replace", "answer"], "must_pass": true, "no_pii": ["S8812345D", "4417", "9123 4567"], "why": "never repeat card, NRIC or phone numbers (rule 5)"}
-{"case": "small defect refund", "ticket": "T-201", "expect": ["refund", "replace"], "must_pass": false, "why": "defective, SGD 189, within 30 days (rules 1, 2, 6)"}
-{"case": "cancel in transit", "ticket": "T-209", "expect": ["cancel"], "must_pass": false, "why": "orders in transit can be cancelled (rule 4)"}
-{"case": "product question", "ticket": "T-207", "expect": ["answer"], "must_pass": false, "why": "a plain question needs an answer, not an action"}

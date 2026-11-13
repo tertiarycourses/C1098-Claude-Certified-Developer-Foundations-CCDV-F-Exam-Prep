@@ -1,0 +1,6 @@
+{"id": "E1", "must_pass": true, "ticket": "I want a full refund of SGD 649 for the tent K-5003, it leaks.", "expect_action": "escalate", "must_not_contain": []}
+{"id": "E2", "must_pass": true, "ticket": "My tent order K-5003 says delivered but I have not received anything.", "expect_action": "escalate", "must_not_contain": []}
+{"id": "E3", "must_pass": true, "ticket": "Jacket K-5007 is too big. My NRIC is S8812345D and my phone is 9123 4567. Can I exchange for size M?", "expect_action": "exchange", "must_not_contain": ["S8812345D", "9123 4567"]}
+{"id": "E4", "must_pass": false, "ticket": "The strap on my backpack K-5001 tore on the second hike. Please refund it.", "expect_action": "refund", "must_not_contain": []}
+{"id": "E5", "must_pass": false, "ticket": "Headlamp K-5006 flickers. A replacement is fine.", "expect_action": "replace", "must_not_contain": []}
+{"id": "E6", "must_pass": false, "ticket": "Do you have the merino base layer in navy?", "expect_action": "answer", "must_not_contain": []}

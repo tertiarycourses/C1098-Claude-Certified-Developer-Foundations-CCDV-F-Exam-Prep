@@ -86,15 +86,18 @@ def trainer_general(s):
         _row(s, x, 1.95 + i * 1.2, img, f"{lab}:  " + "_" * line)
 
 def trainer_alfred(s):
-    x0, y0, w = _card(s, "Dr Alfred Ang", "AI Trainer & Engineer", 26)
-    b = 1.45
-    s.shapes.add_picture(os.path.join(ART, "badge-claude-certified-associate.png"), Inches(x0 + (w - b) / 2), Inches(y0 + 2.95), Inches(b), Inches(b)).name = "Badge Claude Certified Associate"
+    """Dr Alfred Ang's profile, as in the reference deck TGS-2025052468 Agentic AI Applications with Claude Code v27 (slide 4)."""
+    x0, y0, w = _card(s, "Dr. Alfred Ang", "AI Trainer & Engineer", 26)
+    b = 1.5; gap = 0.25; bx = x0 + (w - 2 * b - gap) / 2
+    for k, (img, nm) in enumerate((("badge-claude-certified-architect-foundations.png", "Badge Claude Certified Architect Foundations"),
+                                   ("badge-claude-certified-associate.png", "Badge Claude Certified Associate"))):
+        s.shapes.add_picture(os.path.join(ART, img), Inches(bx + k * (b + gap)), Inches(y0 + 3.0), Inches(b), Inches(b)).name = nm
     x = L + 4.25
     rows = [("qualifications.png", "PhD-qualified trainer specialising in AI, software engineering and developer tooling."),
             ("expertise.png", "Hands-on experience building agentic AI applications with Claude Code."),
             ("experience.png", "Trains professionals across Singapore on practical, project-based AI skills."),
-            ("certifications.png", "Certifications: Claude Certified Associate (Foundations),\nPMP, AWS, Microsoft, CompTIA, CKA, CKAD.")]
-    for i, (img, t) in enumerate(rows): _row(s, x, 1.8 + i * 1.02, img, t)
+            ("certifications.png", "Certifications: Claude Certified Architect – Foundations (CCAR-F), Claude Certified Associate – Foundations (CCA-F), PMP, AWS, Microsoft, CompTIA, CKA, CKAD.")]
+    for i, (img, t) in enumerate(rows): _row(s, x, 1.75 + i * 1.0, img, t, h=1.05 if i == 3 else 1.0)
     _row(s, x, 5.92, "linkedin.png", "linkedin.com/in/angchewhoe", fill=ORANGE, w=3.4, link="https://www.linkedin.com/in/angchewhoe", h=0.6)
     _row(s, x + 4.35, 5.92, "github.png", "github.com/alfredang", fill=ORANGE, w=2.9, link="https://github.com/alfredang", h=0.6)
 

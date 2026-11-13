@@ -1,0 +1,14 @@
+[project]
+name = "ccdvf-labs"
+version = "1.1.0"
+description = "Hands-on labs for C1098 Claude Certified Developer - Foundations (CCDV-F) Exam Prep"
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic==2.8.0",
+    "claude-agent-sdk==0.2.181",
+    "mcp[cli]==2.3.0",
+    "python-dotenv==1.2.4",
+]
+
+[tool.uv]
+package = false

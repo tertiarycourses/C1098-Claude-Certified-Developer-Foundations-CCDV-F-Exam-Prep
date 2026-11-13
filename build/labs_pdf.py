@@ -26,6 +26,7 @@ S = {
     "title": ParagraphStyle("title", fontName="Helvetica-Bold", fontSize=22, leading=27, textColor=INK, spaceAfter=4),
     "meta": ParagraphStyle("meta", fontName="Helvetica", fontSize=9.5, leading=13, textColor=MUTED, spaceAfter=10),
     "h2": ParagraphStyle("h2", fontName="Helvetica-Bold", fontSize=13.5, leading=17, textColor=ACCENT, spaceBefore=12, spaceAfter=5, keepWithNext=1),
+    "h3": ParagraphStyle("h3", fontName="Helvetica-Bold", fontSize=11.5, leading=15, textColor=INK, spaceBefore=8, spaceAfter=4, keepWithNext=1),
     "body": ParagraphStyle("body", fontName="Helvetica", fontSize=10.5, leading=15, textColor=INK, spaceAfter=6),
     "step": ParagraphStyle("step", fontName="Helvetica-Bold", fontSize=10.5, leading=15, textColor=INK, spaceBefore=6, spaceAfter=3, keepWithNext=1),
     "bullet": ParagraphStyle("bullet", fontName="Helvetica", fontSize=10.5, leading=15, textColor=INK),
@@ -61,10 +62,12 @@ def parse(md):
             out.append(("title", ln[2:].strip()))
         elif ln.startswith("## "):
             out.append(("h2", ln[3:].strip()))
+        elif ln.startswith("### "):
+            out.append(("h3", ln[4:].strip()))
         elif ln.startswith("> "):
             out.append(("meta", ln[2:].strip()))
         elif re.match(r"^\d+\.\s", ln):
-            out.append(("step", re.sub(r"^\d+\.\s", "", ln).strip()))
+            out.append(("step", (re.match(r"^(\d+)\.", ln).group(1), re.sub(r"^\d+\.\s", "", ln).strip())))
         elif ln.startswith("- "):
             items = []
             while i < len(lines) and lines[i].startswith("- "):
@@ -98,9 +101,10 @@ def flow(blocks):
             story.append(Paragraph(inline(val), S["h2"]))
         elif kind == "p":
             story.append(Paragraph(inline(val), S["body"]))
+        elif kind == "h3":
+            story.append(Paragraph(inline(val), S["h3"]))
         elif kind == "step":
-            n = sum(1 for k, _ in blocks[:blocks.index((kind, val)) + 1] if k == "step")
-            story.append(Paragraph(f"{n}.&nbsp;&nbsp;{inline(val)}", S["step"]))
+            story.append(Paragraph(f"{val[0]}.&nbsp;&nbsp;{inline(val[1])}", S["step"]))
         elif kind == "code":
             import textwrap
             wrapped = "\n".join("\n    ".join(textwrap.wrap(l, 92, break_long_words=False, break_on_hyphens=False)) or "" for l in val.splitlines())
@@ -140,9 +144,9 @@ def build(src, dest, title_meta):
 
 if __name__ == "__main__":
     only = sys.argv[1:]
-    srcs = sorted(LABS.glob("lab-*/README.md")) + [LABS / "README.md"]
+    srcs = sorted(LABS.glob("domain-*/lab-*/README.md")) + [LABS / "README.md"]
     for src in srcs:
-        if not src.exists() or (only and not any(src.parent.name.startswith(o) for o in only)):
+        if not src.exists() or (only and not any(o in str(src.parent.relative_to(LABS)) for o in only)):
             continue
         dest = src.with_suffix(".pdf")
         title = re.search(r"^# (.+)$", src.read_text(), flags=re.M).group(1)

@@ -1,0 +1,5 @@
+{
+  "app_name": "kestrel-support",
+  "model": "claude-haiku-5-5",
+  "anthropic_key": "sk-ant-api03-FAKE-EXAMPLE-1111-DO-NOT-USE"
+}

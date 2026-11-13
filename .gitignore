@@ -17,5 +17,5 @@ labs/**/.runs/
 .env
 
 # Internal course notes stay local
-CLAUDE.md
+/CLAUDE.md
 .playwright-mcp/

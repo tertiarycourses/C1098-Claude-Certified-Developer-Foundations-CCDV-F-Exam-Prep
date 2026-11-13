@@ -1,0 +1,8 @@
+{
+  "TENT-2P":   {"name": "Ultralight tent 2P",       "price": 649.0, "stock": {"Singapore": 4, "Kuala Lumpur": 0}},
+  "PACK-45":   {"name": "Trailhead 45L backpack",   "price": 189.0, "stock": {"Singapore": 12, "Kuala Lumpur": 5}},
+  "POLES-PR":  {"name": "Trekking poles (pair)",    "price": 95.0,  "stock": {"Singapore": 0, "Kuala Lumpur": 9}},
+  "BAG-M5":    {"name": "Down sleeping bag -5C",    "price": 420.0, "stock": {"Singapore": 2, "Kuala Lumpur": 1}},
+  "LAMP-400":  {"name": "Headlamp 400lm",           "price": 49.0,  "stock": {"Singapore": 30, "Kuala Lumpur": 18}},
+  "SHELL-WP":  {"name": "Waterproof shell jacket",  "price": 259.0, "stock": {"Singapore": 6, "Kuala Lumpur": 3}}
+}
