@@ -162,11 +162,11 @@ s = new(DARK); hero(s)
 rect(s, 0.85, 0.5, 0.95, 0.95, WHITE, None, MSO_SHAPE.ROUNDED_RECTANGLE, adj=0.15); s.shapes.add_picture(LOGO, Inches(0.97), Inches(0.62), Inches(0.71), Inches(0.71))
 tb(s, 0.9, 1.62, 7.5, 0.34, f"COURSE CODE  ·  {CO.CODE}", 16, C("E89877"), bold=True)
 tb(s, 0.85, 2.0, 8.7, 2.3, "Claude Certified Developer – Foundations (CCDV-F) Exam Prep", 44, WHITE, "Cambria", True, min_size=36)
-tb(s, 0.9, 4.35, 8.6, 0.5, f"Trainer: {CO.TRAINER}   ·   Version {CO.VERSION}   ·   {CO.DATE.replace('November', 'Nov')}", 19, C("E6E2D8"))
+tb(s, 0.9, 4.35, 8.6, 0.5, f"Trainer: {CO.TRAINER}   ·   Version {CO.DECK_VERSION}   ·   {CO.DECK_DATE.replace('November', 'Nov')}", 19, C("E6E2D8"))
 tb(s, 0.9, 5.4, 8.5, 0.8, f"{CO.ORG}\nUEN: {CO.UEN}", 20, WHITE, bold=True)
 tb(s, 0.9, 6.55, 9.2, 0.3, "www.tertiarycourses.com.sg   |   enquiry@tertiaryinfotech.com   |   +65 6100 0613", 15, C("C9C5BA"))
 tb(s, 0.9, 7.0, 6.0, 0.28, f"© {CO.ORG}", 12, C("C9C5BA"))
-notes_(s, f"{CO.TITLE}, course code {CO.CODE}, version {CO.VERSION}. Built against the CCDV-F exam guide v1.0 (effective July 2026). "
+notes_(s, f"{CO.TITLE}, course code {CO.CODE}, version {CO.DECK_VERSION}. Built against the CCDV-F exam guide v1.0 (effective July 2026). "
           "Anthropic has said the exam's content changes on 7 December 2026, with updated guides from 17 November 2026: check which side of that date your learners will test.")
 
 # ---------------------------------------------------------------- 2-6 welcome
@@ -335,7 +335,7 @@ for i, sl in enumerate(p.slides, 1):
     else:
         cm = sl._element.find(f"{{{P}}}clrMapOvr")
         (cm.addnext(tr) if cm is not None else sl._element.append(tr))
-p.core_properties.title = f"{CO.TITLE} Trainer Slides v{CO.VERSION}"; p.core_properties.author = CO.ORG
+p.core_properties.title = f"{CO.TITLE} Trainer Slides v{CO.DECK_VERSION}"; p.core_properties.author = CO.ORG
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 p.save(OUT)
 SMAP["named"]["total"] = len(p.slides)

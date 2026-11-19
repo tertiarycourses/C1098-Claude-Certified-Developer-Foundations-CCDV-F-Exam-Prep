@@ -11,8 +11,11 @@ TITLE = "Claude Certified Developer - Foundations (CCDV-F) Exam Prep"
 SHORT = "Claude Certified Developer – Foundations"
 FILE_STEM = "Claude-Certified-Developer-Foundations"
 CODE = "C1098"
-VERSION = "1.1"
-DATE = "13 November 2026"
+VERSION = "1.2"           # deck, LP and LG move together: the LP and LG cite the deck version
+DECK_VERSION = VERSION
+DECK_DATE = "19 November 2026"
+DATE = "19 November 2026"
+DATE_V11 = "13 November 2026"
 DURATION = "2 days / 15 hours (9:30am – 5:30pm daily, 30-minute lunch)"
 TRAINER = "Dr Alfred Ang"
 ORG = "Tertiary Infotech Academy Pte Ltd"
@@ -22,17 +25,19 @@ COURSE_PAGE = "https://www.tertiarycourses.com.sg/claude-certified-developer-fou
 PRACTICE_URL = "https://exams.tertiaryinfotech.com/practice-exams/anthropic/anthropic-ccdv-foundations"
 GUIDE_URL = "https://anthropic-partners.skilljar.com/claude-certified-developer-foundations-certification"
 
-DECK = f"{CODE}-{FILE_STEM}-Trainer-Slides-v{VERSION}"
+DECK = f"{CODE}-{FILE_STEM}-Trainer-Slides-v{DECK_VERSION}"
 LP = f"LP-{FILE_STEM}-v{VERSION}"
 LG = f"LG-{FILE_STEM}-v{VERSION}"
 
-VERSIONS = [("1.0", DATE, "Initial release. Course rebuilt for the Claude Certified Developer – Foundations (CCDV-F) exam guide v1.0: "
+VERSIONS = [("1.0", DATE_V11, "Initial release. Course rebuilt for the Claude Certified Developer – Foundations (CCDV-F) exam guide v1.0: "
              "eight topics, one per exam domain, 25 weighted skills, and hands-on labs on the Kestrel Outfitters support desk. "
              "Replaces the earlier C1098 Google Cloud Associate Cloud Engineer material, which is archived.", ORG),
-            ("1.1", DATE, "Labs rebuilt and organised by exam domain (Lab 1.1 to Lab 8.5, one folder per domain): each domain starts from a simple "
+            ("1.1", DATE_V11, "Labs rebuilt and organised by exam domain (Lab 1.1 to Lab 8.5, one folder per domain): each domain starts from a simple "
              "API call and builds up to its tasks, with curl and Python scripts, a shared uv environment (requirements.txt, Claude Agent SDK, MCP SDK) "
              "and step-by-step READMEs. Every lab uses Claude Haiku 5.5 and reads the API key from labs/.env. Lab 8.3 builds an MCP server. "
-             "Deck, Lesson Plan and Learner Guide updated to match.", ORG)]
+             "Deck, Lesson Plan and Learner Guide updated to match.", ORG),
+            ("1.2", DATE, "Trainer slide: Dr Alfred Ang is a Claude Certified Architect, Developer and Associate (CCAR-F, CCDV-F, CCAO-F), "
+             "with the three badges. Lesson Plan and Learner Guide cite trainer deck v1.2; content otherwise unchanged.", ORG)]
 
 # Exam guide v1.0, section 5 (effective July 2026).
 EXAM = [("Credential", "Claude Certified Developer – Foundations (CCDV-F)"),
