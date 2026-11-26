@@ -7,7 +7,7 @@ Build, break and fix a real Claude application across all eight domains of Anthr
 | Course code | `C1098` |
 | Programme | Non-WSQ |
 | Duration | 2 days / 15 hours (9:30am – 5:30pm daily, 30-minute lunch) |
-| Courseware release | Trainer deck, Lesson Plan and Learner Guide v1.2 (19 November 2026) |
+| Courseware release | Trainer deck, Lesson Plan and Learner Guide v1.3 (26 November 2026) |
 | Exam covered | CCDV-F, exam guide v1.0: 53 items, 120 minutes, scaled pass mark 720 |
 | Registration | [View course details and register](https://www.tertiarycourses.com.sg/claude-certified-developer-foundations-ccdv-f-exam-prep.html) |
 
@@ -118,9 +118,9 @@ Finish with the full timed practice exam in the CCDV-F format (53 items, 120 min
 
 | Deliverable | File |
 |---|---|
-| Trainer slides | `courseware/C1098-Claude-Certified-Developer-Foundations-Trainer-Slides-v1.2.pptx` and `.pdf` |
-| Lesson Plan | `courseware/LP-Claude-Certified-Developer-Foundations-v1.2.docx` and `.pdf` |
-| Learner Guide | `courseware/LG-Claude-Certified-Developer-Foundations-v1.2.docx` and `.pdf`; Markdown copy `LG-Claude-Certified-Developer-Foundations-v1.2.md` |
+| Trainer slides | `courseware/C1098-Claude-Certified-Developer-Foundations-Trainer-Slides-v1.3.pptx` and `.pdf` |
+| Lesson Plan | `courseware/LP-Claude-Certified-Developer-Foundations-v1.3.docx` and `.pdf` |
+| Learner Guide | `courseware/LG-Claude-Certified-Developer-Foundations-v1.3.docx` and `.pdf`; Markdown copy `LG-Claude-Certified-Developer-Foundations-v1.3.md` |
 | Labs | `labs/domain-N-<name>/lab-N-<slug>/` (scripts, README.md, README.pdf); environment in `labs/requirements.txt` |
 
 The exam's content changes on 7 December 2026 (Anthropic Partner Academy). This release follows exam guide v1.0.

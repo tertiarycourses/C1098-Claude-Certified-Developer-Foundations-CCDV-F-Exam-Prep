@@ -88,17 +88,14 @@ def trainer_general(s):
 def trainer_alfred(s):
     """Dr Alfred Ang's profile, as in the reference deck TGS-2025052468 Agentic AI Applications with Claude Code v27 (slide 4)."""
     x0, y0, w = _card(s, "Dr. Alfred Ang", "AI Trainer & Engineer", 26)
-    BADGES = (("badge-claude-certified-architect-foundations.png", "Badge Claude Certified Architect Foundations"),
-              ("badge-claude-certified-developer-foundations.png", "Badge Claude Certified Developer Foundations"),
-              ("badge-claude-certified-associate.png", "Badge Claude Certified Associate"))
-    b = 1.16; gap = 0.1; bx = x0 + (w - len(BADGES) * b - (len(BADGES) - 1) * gap) / 2
-    for k, (img, nm) in enumerate(BADGES):
-        s.shapes.add_picture(os.path.join(ART, img), Inches(bx + k * (b + gap)), Inches(y0 + 3.25), Inches(b), Inches(b)).name = nm
+    # Badges and the certifications line come from the canonical trainer profile (never hard-code them here).
+    import sys; sys.path.insert(0, os.path.expanduser("~/.claude/skills/tertiary-ppt-design")); import trainer_badges as TB
+    TB.add_badges(s, x0, y0, w)
     x = L + 4.25
     rows = [("qualifications.png", "PhD-qualified trainer specialising in AI, software engineering and developer tooling."),
             ("expertise.png", "Hands-on experience building agentic AI applications with Claude Code."),
             ("experience.png", "Trains professionals across Singapore on practical, project-based AI skills."),
-            ("certifications.png", "Claude Certified Architect, Developer and Associate (CCAR-F, CCDV-F, CCAO-F); also PMP, AWS, Microsoft, CompTIA, CKA, CKAD.")]
+            ("certifications.png", TB.CERT_LINE)]
     for i, (img, t) in enumerate(rows): _row(s, x, 1.75 + i * 1.0, img, t, h=1.05 if i == 3 else 1.0)
     _row(s, x, 5.92, "linkedin.png", "linkedin.com/in/angchewhoe", fill=ORANGE, w=3.4, link="https://www.linkedin.com/in/angchewhoe", h=0.6)
     _row(s, x + 4.35, 5.92, "github.png", "github.com/alfredang", fill=ORANGE, w=2.9, link="https://github.com/alfredang", h=0.6)

@@ -1,7 +1,7 @@
 # Claude Certified Developer - Foundations (CCDV-F) Exam Prep: Learner Guide
 
 **Course code:** C1098  
-**Version:** 1.2, 19 November 2026
+**Version:** 1.3, 26 November 2026
 
 
 ## How to Use This Guide

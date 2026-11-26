@@ -11,10 +11,11 @@ TITLE = "Claude Certified Developer - Foundations (CCDV-F) Exam Prep"
 SHORT = "Claude Certified Developer – Foundations"
 FILE_STEM = "Claude-Certified-Developer-Foundations"
 CODE = "C1098"
-VERSION = "1.2"           # deck, LP and LG move together: the LP and LG cite the deck version
+VERSION = "1.3"           # deck, LP and LG move together: the LP and LG cite the deck version
 DECK_VERSION = VERSION
-DECK_DATE = "19 November 2026"
-DATE = "19 November 2026"
+DECK_DATE = "26 November 2026"
+DATE = "26 November 2026"
+DATE_V12 = "19 November 2026"
 DATE_V11 = "13 November 2026"
 DURATION = "2 days / 15 hours (9:30am – 5:30pm daily, 30-minute lunch)"
 TRAINER = "Dr Alfred Ang"
@@ -36,8 +37,10 @@ VERSIONS = [("1.0", DATE_V11, "Initial release. Course rebuilt for the Claude Ce
              "API call and builds up to its tasks, with curl and Python scripts, a shared uv environment (requirements.txt, Claude Agent SDK, MCP SDK) "
              "and step-by-step READMEs. Every lab uses Claude Haiku 5.5 and reads the API key from labs/.env. Lab 8.3 builds an MCP server. "
              "Deck, Lesson Plan and Learner Guide updated to match.", ORG),
-            ("1.2", DATE, "Trainer slide: Dr Alfred Ang is a Claude Certified Architect, Developer and Associate (CCAR-F, CCDV-F, CCAO-F), "
-             "with the three badges. Lesson Plan and Learner Guide cite trainer deck v1.2; content otherwise unchanged.", ORG)]
+            ("1.2", DATE_V12, "Trainer slide: Dr Alfred Ang is a Claude Certified Architect, Developer and Associate (CCAR-F, CCDV-F, CCAO-F), "
+             "with the three badges. Lesson Plan and Learner Guide cite trainer deck v1.2; content otherwise unchanged.", ORG),
+            ("1.3", DATE, "Trainer slide: Dr Alfred Ang is a Claude Certified Architect and Claude Certified Developer (CCAR-P, CCAR-F, CCDV-F), "
+             "adding the Claude Certified Architect - Professional (CCAR-P) badge (four badges). Lesson Plan and Learner Guide cite trainer deck v1.3; content otherwise unchanged.", ORG)]
 
 # Exam guide v1.0, section 5 (effective July 2026).
 EXAM = [("Credential", "Claude Certified Developer – Foundations (CCDV-F)"),
